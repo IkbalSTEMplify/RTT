@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robotic Terra Titans | Smart Drip Irrigation</title>
+  <style>
+    :root {
+      --blue: #2f6b45;
+      --deep-blue: #14251d;
+      --yellow: #c7a75a;
+      --ink: #202a25;
+      --pale: #e8ece8;
+      --white: #ffffff;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: #f3f5f2;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(125deg, #101914, #315c40);
+      color: white;
+      padding: 22px 7%;
+    }
+    nav { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
+    .brand { font-weight: 800; letter-spacing: .4px; font-size: 1.05rem; }
+    nav a { color: white; text-decoration: none; margin-left: 18px; font-weight: 700; font-size: .93rem; }
+    nav a:hover { color: #d8bd78; }
+    .hero {
+      min-height: 440px;
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      align-items: center;
+      gap: 35px;
+      padding: 65px 7% 75px;
+      background: linear-gradient(125deg, #101914, #315c40);
+      color: white;
+      overflow: hidden;
+    }
+    .eyebrow { color: #d8bd78; text-transform: uppercase; letter-spacing: 2px; font-weight: 800; font-size: .82rem; }
+    h1 { font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.05; margin: 12px 0 20px; }
+    .hero p { max-width: 620px; font-size: 1.1rem; color: #e2e8e2; }
+    .btn {
+      display: inline-block; border: 0; border-radius: 999px; padding: 13px 22px;
+      background: linear-gradient(135deg, #d8bd78, #a88b4b); color: #14251d; font-weight: 800; cursor: pointer;
+      text-decoration: none; margin-top: 14px;
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 18px #071f4933; }
+    .art {
+      min-height: 270px; display: grid; place-items: center; position: relative;
+      background: linear-gradient(145deg, #ffffff18, #87958b22); border: 1px solid #aab7ad66; border-radius: 28px;
+      padding: 25px;
+    }
+    .plant { font-size: clamp(7rem, 17vw, 12rem); filter: drop-shadow(0 10px 5px #092b5b55); }
+    .drop { position: absolute; font-size: 2rem; animation: bob 2.5s ease-in-out infinite; }
+    .d1 { top: 15%; left: 16%; } .d2 { right: 15%; top: 24%; animation-delay: .5s; }
+    .d3 { bottom: 13%; left: 25%; animation-delay: 1s; }
+    @keyframes bob { 50% { transform: translateY(12px); } }
+    section { padding: 65px 7%; }
+    .section-title { text-align: center; margin: 0 0 12px; color: var(--deep-blue); font-size: 2rem; }
+    .section-intro { text-align: center; max-width: 680px; margin: 0 auto 32px; color: #58665c; }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .card {
+      background: #ffffff; border-radius: 18px; padding: 24px; border: 1px solid #cbd5cd;
+      box-shadow: 0 8px 24px #17304f0b;
+    }
+    .card .emoji { font-size: 2.2rem; }
+    .card h3 { color: var(--blue); margin: 10px 0 7px; }
+    .how { background: var(--pale); }
+    .steps { max-width: 850px; margin: auto; display: grid; gap: 14px; }
+    .step { display: flex; align-items: flex-start; gap: 16px; background: #ffffff; padding: 17px 20px; border-radius: 14px; }
+    .number { flex: 0 0 38px; height: 38px; border-radius: 50%; background: linear-gradient(145deg, #d8dde0, #8f9a9f); display: grid; place-items: center; font-weight: 900; }
+    .step p { margin: 2px 0; }
+    .team-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; max-width: 900px; margin: auto; }
+    .member { text-align: center; background: #ffffff; border-radius: 18px; padding: 23px 12px; border: 1px solid #cbd5cd; }
+    .avatar { width: 65px; height: 65px; border-radius: 50%; margin: 0 auto 10px; display: grid; place-items: center; background: linear-gradient(145deg, #d8dde0, #8f9a9f); color: #14251d; font-size: 1.5rem; font-weight: 900; }
+    .member h3 { margin: 5px 0; color: var(--deep-blue); }
+    .impact { background: var(--deep-blue); color: white; text-align: center; }
+    .impact h2 { color: #d8bd78; }
+    .impact p { max-width: 720px; margin: auto; color: #e2e8e2; }
+    footer { text-align: center; padding: 22px; background: #0b1510; color: #dceaff; font-size: .9rem; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding-top: 48px; }
+      .art { min-height: 210px; }
+      .cards { grid-template-columns: 1fr; }
+      .team-grid { grid-template-columns: repeat(2, 1fr); }
+      nav { align-items: flex-start; }
+      nav a { margin: 0 12px 0 0; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="brand">🤖 ROBOTIC TERRA TITANS</div>
+      <div>
+        <a href="#project">Project</a>
+        <a href="#how">How it works</a>
+        <a href="#team">Our team</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Grade 6 • STEM Robotics Project</div>
+        <h1>Grow Smart.<br><span style="color:#d8bd78">Save Water.</span></h1>
+        <p>We are the <strong>Robotic Terra Titans</strong>! Our project, the Smart Drip Irrigation System, uses technology to help plants get the water they need while reducing waste.</p>
+        <a class="btn" href="#project">Explore our project ↓</a>
+      </div>
+      <div class="art" aria-label="Illustration of a growing plant and water drops">
+        <span class="drop d1">💧</span><span class="drop d2">💧</span><span class="drop d3">💧</span>
+        <div class="plant">🪴</div>
+      </div>
+    </section>
+
+    <section id="project">
+      <h2 class="section-title">Our Smart Drip Irrigation System</h2>
+      <p class="section-intro">A smart way to water plants! Instead of watering the whole garden, our system delivers water slowly and directly near the plant roots.</p>
+      <div class="cards">
+        <article class="card">
+          <div class="emoji">🌱</div>
+          <h3>What is it?</h3>
+          <p>A watering system that releases small amounts of water through tubes or drippers, close to plant roots.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">📟</div>
+          <h3>Why make it smart?</h3>
+          <p>A soil-moisture sensor can check whether the soil is dry. A controller can then switch a small pump on or off.</p>
+        </article>
+        <article class="card">
+          <div class="emoji">💧</div>
+          <h3>Our goal</h3>
+          <p>To help save water, reduce unnecessary watering and make plant care easier with robotics and automation.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-intro">Here is the basic idea behind our model.</p>
+      <div class="steps">
+        <div class="step"><div class="number">1</div><p><strong>Sense:</strong> A soil-moisture sensor checks how damp or dry the soil is.</p></div>
+        <div class="step"><div class="number">2</div><p><strong>Decide:</strong> A controller reads the sensor and decides whether the plant needs water.</p></div>
+        <div class="step"><div class="number">3</div><p><strong>Water:</strong> If the soil is dry, a pump sends water through a drip tube to the plant.</p></div>
+        <div class="step"><div class="number">4</div><p><strong>Stop:</strong> When the soil has enough moisture, the controller switches the pump off.</p></div>
+      </div>
+    </section>
+
+    <section id="team">
+      <h2 class="section-title">Meet the Terra Titans</h2>
+      <p class="section-intro">Four young innovators learning, building and solving problems together!</p>
+      <div class="team-grid">
+        <div class="member"><div class="avatar">A</div><h3>Avyah</h3><p>Team Member</p></div>
+        <div class="member"><div class="avatar">V</div><h3>Vivan</h3><p>Team Member</p></div>
+        <div class="member"><div class="avatar">C</div><h3>Chaitanya</h3><p>Team Member</p></div>
+        <div class="member"><div class="avatar">V</div><h3>Vyuh</h3><p>Team Member</p></div>
+      </div>
+    </section>
+
+    <section class="impact">
+      <h2>Technology for a Greener Tomorrow 🌍</h2>
+      <p>Our project combines science, engineering and creativity. We hope our Smart Drip Irrigation System inspires people to use water wisely and grow a greener future.</p>
+      <button class="btn" id="factBtn" type="button">Show a water-saving fact</button>
+      <p id="fact" aria-live="polite" style="margin-top:16px; font-weight:bold;"></p>
+    </section>
+  </main>
+
+  <footer>© 2026 Robotic Terra Titans • Grade 6 STEM Project • Learn • Build • Innovate</footer>
+  <script>
+    const facts = [
+      "Drip irrigation delivers water close to plant roots, helping reduce water lost from splashing and evaporation.",
+      "A soil-moisture sensor can help avoid watering when the soil is already moist.",
+      "Small drops, smart decisions and careful design can make every bit of water count!"
+    ];
+    let factIndex = 0;
+    document.getElementById("factBtn").addEventListener("click", () => {
+      document.getElementById("fact").textContent = facts[factIndex];
+      factIndex = (factIndex + 1) % facts.length;
+    });
+  </script>
+</body>
+</html>
